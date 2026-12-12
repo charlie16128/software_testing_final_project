@@ -6,7 +6,9 @@ Java 軟體測試期末專案。目前為規劃階段，尚未實作。
 以自訂模擬貸款規則展示黑箱與白箱測試，不使用真實銀行資料或外部 API。
 
 ## 開發工具
-Java 17、Maven、JUnit 5、JaCoCo、PIT、jqwik、PMD、GitHub Actions。
+**Java 25（LTS）**、Maven、JUnit 5、JaCoCo、PIT、jqwik、PMD、GitHub Actions。
+
+本專案以 **JDK 25** 為開發、編譯與測試基準。IntelliJ Project SDK、執行 Maven 的 JDK，以及後續的 GitHub Actions 都使用 JDK 25；新增測試外掛時，請選擇支援 Java 25 的版本。
 
 ## 預計專案架構
 
