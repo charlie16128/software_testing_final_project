@@ -23,6 +23,13 @@ public final class RepaymentService {
         return payment;
     }
 
+    /** Whether the rounded instalment would be zero (validated inputs). */
+    public boolean isTooSmall(BigDecimal principal, BigDecimal annualRate, int termMonths) {
+        validate(principal, annualRate, termMonths);
+        return unroundedMonthlyPayment(principal, annualRate, termMonths)
+                .setScale(2, RoundingMode.HALF_UP).signum() <= 0;
+    }
+
     public BigDecimal totalInterest(BigDecimal principal, BigDecimal annualRate, int termMonths) {
         monthlyPayment(principal, annualRate, termMonths);
         return unroundedMonthlyPayment(principal, annualRate, termMonths)
@@ -49,7 +56,7 @@ public final class RepaymentService {
         if (annualRate == null || annualRate.signum() < 0) {
             throw new InvalidApplicationException("年利率不可為負");
         }
-        if (termMonths <= 0) {
+        if (termMonths <= 0 || termMonths > 360) {
             throw new InvalidApplicationException("期數必須大於 0");
         }
     }

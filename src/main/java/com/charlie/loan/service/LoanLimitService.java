@@ -9,6 +9,7 @@ import java.math.RoundingMode;
 public final class LoanLimitService {
 
     public BigDecimal maxLimit(BigDecimal monthlyIncome, int score) {
+        com.charlie.loan.model.RiskLevel.validateScore(score);
         if (monthlyIncome == null || monthlyIncome.signum() <= 0) {
             return BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
         }

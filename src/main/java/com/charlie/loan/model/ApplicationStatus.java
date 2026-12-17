@@ -19,7 +19,7 @@ public enum ApplicationStatus {
                     CANCELLED, Set.of());
 
     public boolean canTransitionTo(ApplicationStatus next) {
-        return TRANSITIONS.get(this).contains(next);
+        return next != null && TRANSITIONS.get(this).contains(next);
     }
 
     public boolean isTerminal() {

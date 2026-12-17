@@ -12,11 +12,17 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
-      - name: Run tests with coverage
-        run: mvn -B verify
-      - name: Upload JaCoCo report
+      - name: Run tests with coverage gate
+        run: mvn -B clean verify
+      - name: PMD code review
+        if: always()
+        run: mvn -B pmd:pmd pmd:check
+      - name: Upload quality reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: jacoco-report
-          path: target/site/jacoco/
+          name: quality-reports
+          path: |
+            target/site/
+            target/pmd.xml
+            target/surefire-reports/

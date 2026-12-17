@@ -20,6 +20,9 @@ public final class ApplicationValidator {
             throw new InvalidApplicationException(
                     "申請金額不可低於 " + LoanPolicy.MIN_REQUESTED_AMOUNT);
         }
+        if (amount.stripTrailingZeros().scale() > 2) {
+            throw new InvalidApplicationException("申請金額最多兩位小數");
+        }
         if (amount.compareTo(LoanPolicy.MAX_REQUESTED_AMOUNT) > 0) {
             throw new InvalidApplicationException("申請金額不可超過 " + LoanPolicy.MAX_REQUESTED_AMOUNT);
         }

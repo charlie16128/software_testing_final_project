@@ -8,6 +8,9 @@ import java.math.BigDecimal;
 public final class InterestRateService {
 
     public BigDecimal annualRate(RiskLevel riskLevel) {
+        if (riskLevel == null) {
+            throw new com.charlie.loan.exception.InvalidApplicationException("風險等級不可為空");
+        }
         return switch (riskLevel) {
             case LOW -> new BigDecimal("0.035");
             case MEDIUM -> new BigDecimal("0.055");

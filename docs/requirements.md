@@ -15,3 +15,5 @@
 9. 狀態機：SUBMITTED → APPROVED/REJECTED/MANUAL_REVIEW/CANCELLED；
    MANUAL_REVIEW → APPROVED/REJECTED/CANCELLED；終態不可轉換。
 10. CLI 示範三種決策情境；不使用資料庫。
+
+> 本文件為原版設計，擴充部分見 [expanded-requirements.md](expanded-requirements.md)。

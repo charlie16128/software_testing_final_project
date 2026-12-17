@@ -41,6 +41,11 @@ public final class LoanApprovalService {
         BigDecimal limit = limitService.maxLimit(application.applicant().monthlyIncome(), score);
         BigDecimal approved = application.requestedAmount().min(limit)
                 .setScale(2, RoundingMode.HALF_UP);
+        if (score >= LoanPolicy.MANUAL_REVIEW_SCORE
+                && repaymentService.isTooSmall(approved, rate, application.termMonths())) {
+            reasons.add("金額不足以按所選期數攤還");
+            return decide(application, ApplicationStatus.REJECTED, score, risk, dti, BigDecimal.ZERO, rate, reasons);
+        }
         if (score >= LoanPolicy.APPROVAL_SCORE) {
             reasons.add("評分達核准門檻 " + LoanPolicy.APPROVAL_SCORE);
             if (approved.compareTo(application.requestedAmount()) < 0) {

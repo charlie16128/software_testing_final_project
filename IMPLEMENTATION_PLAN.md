@@ -89,3 +89,5 @@
 | McCabe | docs/mcdc-analysis.md 圈複雜度估算 |
 | jqwik | property/LoanPropertyTest：評分 0–100、DTI 單調性、還款總額 ≥ 本金、額度上限 |
 | JaCoCo / PIT / PMD | Maven plugin 報告 |
+
+> 擴充版：請見 [expanded-requirements.md](docs/expanded-requirements.md)；本檔保留原版規則與開發歷史。

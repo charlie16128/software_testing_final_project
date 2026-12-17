@@ -11,3 +11,5 @@
 執行：`mvn test`（全部測試）、`mvn verify`（含 JaCoCo 報告）、
 `mvn org.pitest:pitest-maven:mutationCoverage`、`mvn pmd:check`。
 測試可重現、不依賴外部服務；CSV 資料在 src/test/resources。
+
+> 本文件為原版設計，擴充部分見 [expanded-requirements.md](expanded-requirements.md)。

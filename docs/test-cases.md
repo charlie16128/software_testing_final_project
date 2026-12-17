@@ -12,3 +12,5 @@
 - LoanProcessIntegrationTest：完整流程一致性、非法輸入不改狀態、人工審核後核准。
 - LoanPropertyTest（jqwik）：評分範圍、負債單調性、DTI 非負/單調、額度上限、還款總額。
 - LoanDecisionMCDCTest：資格五條件 MC/DC。
+
+> 本文件為原版設計，擴充部分見 [expanded-requirements.md](expanded-requirements.md)。

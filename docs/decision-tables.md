@@ -8,3 +8,5 @@
 | 是 | 否 | 否 | REJECTED |
 
 對應資料：src/test/resources/decision-table.csv（10 筆，含每個資格條件單獨失敗）。
+
+> 本文件為原版設計，擴充部分見 [expanded-requirements.md](expanded-requirements.md)。

@@ -14,3 +14,5 @@ MC/DC 案例（LoanDecisionMCDCTest）：基準 A=I=D=E=F=true → true；
 | LoanApprovalService.process | 5 | 6 |
 | RepaymentService.monthlyPayment | 4 | 5 |
 複雜度較高的方法以參數化/CSV 案例覆蓋各分支。
+
+> 本文件為原版設計，擴充部分見 [expanded-requirements.md](expanded-requirements.md)。

@@ -4,7 +4,14 @@ package com.charlie.loan.model;
 public enum RiskLevel {
     LOW, MEDIUM, HIGH, VERY_HIGH;
 
+    public static void validateScore(int score) {
+        if (score < 0 || score > 100) {
+            throw new com.charlie.loan.exception.InvalidApplicationException("評分必須介於 0 與 100");
+        }
+    }
+
     public static RiskLevel fromScore(int score) {
+        validateScore(score);
         if (score >= 80) {
             return LOW;
         }
