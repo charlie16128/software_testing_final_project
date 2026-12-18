@@ -4,7 +4,7 @@ import com.charlie.loan.model.RiskLevel;
 
 import java.math.BigDecimal;
 
-/** 依風險等級決定年利率（教學模擬）。 */
+/** 依風險等級決定年利率。 */
 public final class InterestRateService {
 
     public BigDecimal annualRate(RiskLevel riskLevel) {

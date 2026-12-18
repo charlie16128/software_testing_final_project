@@ -8,7 +8,7 @@
 | 行涵蓋率 | 538/559（96.24%） | [JaCoCo 總覽](screenshots/jacoco.png) |
 | PMD | PMD 7.17.0，專案預設規則 0 項違規 | [PMD 報告](screenshots/pmd.png) |
 | PIT mutation score | 未取得。PIT 1.31.0 嘗試建立 Unix domain socket 時收到 `Operation not permitted`，未產生可用報告 | [PIT 執行錯誤](screenshots/pit-blocked.png) |
-| MetricsReloaded McCabe WMC | 本機實測 `v(G)` 加總為 **240**，通過 **WMC > 200** 門檻 | [MetricsReloaded 結果](screenshots/metricsreloaded-wmc.png) |
+| MetricsReloaded McCabe WMC | 介面改版前本機實測 `v(G)` 加總為 **240**，當時通過 **WMC > 200** 門檻 | [MetricsReloaded 結果](screenshots/metricsreloaded-wmc.png) |
 
 ## MetricsReloaded 正式量測
 
@@ -30,6 +30,10 @@
 | 合計 | 283 |
 
 JaCoCo complexity 依編譯後的類別衡量；建構子、lambda、switch 的計算可能與 MetricsReloaded 不同。不可用 283 當作正式 WMC，也不可沿用先前版本的 PIT 分數。
+
+## Swing 介面改版待驗收
+
+上表為改版前的驗收證據。新版已用 JDK 25 編譯並通過既有 GUI JUnit 測試。正式度量請重新量測 `src/main/java` 的 MetricsReloaded `v(G)`，再執行全專案 JaCoCo 與 PMD 覆核。
 
 ## 待補 PIT 量測
 

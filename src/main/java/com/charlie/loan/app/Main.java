@@ -7,7 +7,7 @@ import com.charlie.loan.service.LoanApprovalService;
 
 import java.math.BigDecimal;
 
-/** 命令列示範：核准 / 人工審核 / 拒絕三種情境（教學模擬資料）。 */
+/** 命令列示範：核准 / 人工審核 / 拒絕三種情境（範例資料）。 */
 public final class Main {
     private Main() {
     }

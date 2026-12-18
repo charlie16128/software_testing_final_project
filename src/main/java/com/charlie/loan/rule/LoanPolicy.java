@@ -2,7 +2,7 @@ package com.charlie.loan.rule;
 
 import java.math.BigDecimal;
 
-/** 貸款資格、額度與利率規則集中管理（教學模擬）。 */
+/** 貸款資格、額度與利率規則集中管理。 */
 public final class LoanPolicy {
     public static final int MIN_AGE = 18;
     public static final int MAX_AGE = 75;

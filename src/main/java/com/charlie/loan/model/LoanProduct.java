@@ -2,7 +2,7 @@ package com.charlie.loan.model;
 
 import java.math.BigDecimal;
 
-/** Educational product rules, not real bank terms. */
+/** Loan product rules defined by this application. */
 public enum LoanProduct {
     PERSONAL("信貸", 1, 84, "3000000", "0", 50, "0.000"),
     AUTO("車貸", 12, 84, "2000000", "0.80", 55, "-0.005"),

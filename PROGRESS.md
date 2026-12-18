@@ -76,7 +76,7 @@
 | 測試規劃與設計 | EP、BVA、Decision Table、Pairwise、State Transition、MC/DC、Property-based、Integration、Regression、GUI testing | 已完成 |
 | JUnit 自動化測試 | 186 項全數通過，0 failures、0 errors | 已達標 |
 | Branch Coverage ≥ 90% | Java 25 本次實測 318/319（99.69%）；行涵蓋率 538/559（96.24%） | 已達標 |
-| WMC > 200 | 本機 IntelliJ MetricsReloaded 量測 `src/main/java`，方法層級 McCabe `v(G)` 加總為 240 | 已達標（[正式量測截圖](docs/screenshots/metricsreloaded-wmc.png)） |
+| WMC > 200 | 本機 IntelliJ MetricsReloaded 量測 `src/main/java`，方法層級 McCabe `v(G)` 加總為 240（介面改版前） | 原版達標，新版待量測（[正式量測截圖](docs/screenshots/metricsreloaded-wmc.png)） |
 | Bug & Fix ≥ 10 | 已記錄 11 項缺陷及回歸測試，12 個回歸案例原版失敗、修正版通過 | 已完成 |
 | PMD Code Review Report | Java 25 本次實測 0 項違規 | 已完成 |
 | JaCoCo 報告 | CI 已成功產出 | 已完成 |
@@ -99,7 +99,7 @@
 ## 剩餘工作
 
 - [x] Java 25 雲端虛擬顯示實際開啟 GUI、操作並截圖。
-- [x] 使用本機 IntelliJ MetricsReloaded 量測 `src/main/java`，McCabe `v(G)` 加總為 240，已達標。[正式量測截圖](docs/screenshots/metricsreloaded-wmc.png)
+- [x] 使用本機 IntelliJ MetricsReloaded 量測介面改版前的 `src/main/java`，McCabe `v(G)` 加總為 240，當時已達標。[正式量測截圖](docs/screenshots/metricsreloaded-wmc.png)
 - [ ] 重新執行 PIT 並更新新版 mutation score。
 - [x] 重跑並核對 JaCoCo、PMD、JUnit 報告，見 [測試報告](docs/test-report.md)。
 - [ ] 整合書面報告：專題描述、功能、測試規劃與設計、執行畫面、測試成果及程式碼度量。
@@ -123,11 +123,17 @@
 
 本次未修改業務程式碼、未製作簡報或影片，也未上傳整個 `target/`、憑證或真實個資。
 
+## Swing 介面改版
+
+- 更新四個工作分頁、右側操作結果、案件選列與還款表格。業務審核與試算服務沿用原本規則。
+- JDK 25 編譯與既有 GUI JUnit 測試通過，操作圖見 [新版 Swing 驗收](docs/test-report.md#swing-介面改版驗證)。
+- 改版前的正式 WMC 為 240，JaCoCo 分支為 99.69%。因新版改動了 `src/main/java` 內的 GUI 程式碼，整體度量仍待重跑。
+
 ## 已知限制
 
 - 案件紀錄為記憶體儲存，關閉程式後清除。
 - 未實作永久儲存與退件補件流程；非作業明定必要項目。
-- 本系統為教學模擬，非真實授信或金融服務。
+- 貸款規則由專案定義，系統未接入金融機構。
 
 ## 相關資源
 

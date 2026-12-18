@@ -2,7 +2,7 @@ package com.charlie.loan.rule;
 
 import java.math.BigDecimal;
 
-/** 信用評分規則集中管理（教學模擬）。 */
+/** 信用評分規則集中管理。 */
 public final class ScoringPolicy {
     public static final BigDecimal DTI_EXCELLENT = new BigDecimal("0.20");
     public static final BigDecimal DTI_GOOD = new BigDecimal("0.35");
