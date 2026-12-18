@@ -59,6 +59,21 @@
 - [ ] 錄製 5–20 分鐘影片，每位組員露臉，建議子母畫面；提供雲端影片連結。
 - [ ] 依指定格式打包 `組別ID-FPJ.zip`（專案及報告），不直接上傳 MP4。
 
+## Dot 執行任務（待執行）
+
+下一階段由使用者交辦 Dot（DOG）在可用的實際桌面環境執行以下驗收及截圖工作。本節是交接清單，**尚未完成，不代表已取得截圖或正式度量結果**。
+
+1. [ ] 取得 GitHub `main` 最新程式碼，記錄 commit SHA，確認 JDK 25、Maven 與 IntelliJ 環境。
+2. [ ] 執行 `mvn clean verify`（全部 JUnit 測試與 JaCoCo 門檻），截取測試成功及 JaCoCo 總覽畫面，記錄實際 Branch Coverage、Line Coverage。
+3. [ ] 執行 `java -cp target/classes com.charlie.loan.view.LoanDesktop` 啟動 GUI；使用模擬資料驗證貸款申請（核准、拒絕、人工審核）、案件管理、兩種攤還方式、提前還款、逾期試算，截取實際操作畫面。
+4. [ ] 在 IntelliJ 使用 MetricsReloaded 分析 `src/main/java`，確認 McCabe v(G) 加總 WMC > 200；截取度量設定及正式結果，記錄數字。若無法執行，回報原因，不得用 JaCoCo complexity 冒充。
+5. [ ] 執行 `mvn pmd:pmd pmd:check`（靜態分析），截取 PMD 報告；記錄實際違規數。
+6. [ ] 執行 `mvn pitest:mutationCoverage`（變異測試），截取新版 PIT 報告，記錄 mutation score。
+7. [ ] 將實際截圖上傳至 `main` 分支的 `docs/screenshots/`，建議命名為 `gui-approval.png`、`gui-rejection.png`、`gui-review.png`、`gui-repayment.png`、`gui-settlement.png`、`junit.png`、`jacoco.png`、`metricsreloaded.png`、`pmd.png`、`pit.png`（其他畫面可依功能命名）。
+8. [ ] 更新本文件與 `docs/test-report.md`、`docs/metrics-report.md`，附上實際數據、截圖相對連結、測試環境及執行日期；只有實際完成並有證據的項目才能勾選。
+
+注意：使用模擬資料，不包含真實個資；避免上傳整個 `target/` 或本機憑證。若遇到測試失敗、度量未達標或工具缺失，先記錄並回報，不竄改成果。此階段不製作 Canva 簡報，不錄製影片，也不任意修改業務程式碼。
+
 ## 已知限制
 
 - 案件紀錄為記憶體儲存，關閉程式後清除。
@@ -79,3 +94,5 @@
 
 - 2026-12-17：完成 GUI、功能擴充、186 項測試、缺陷修復及 CI 報告設定，推送至 cty。
 - 2026-12-18：確認 cty 已合併至 main，main CI 成功，建立本進度追蹤文件。
+
+- 2026-12-18：新增 Dot 實機驗收、截圖、報告上傳與進度回填的交接任務；整體進度維持約 75%，等待實際執行。
