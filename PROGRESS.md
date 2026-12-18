@@ -62,7 +62,7 @@
 | 核心功能開發 | 100% |
 | GUI 開發 | 100%（雲端虛擬顯示實際操作已驗證） |
 | 自動化測試 | 100% |
-| 程式碼度量及驗收 | 80% |
+| 程式碼度量及驗收 | 老師要求的度量已完成（PIT 待補跑） |
 | 書面報告 | 40% |
 | Canva 簡報 | 0% |
 | 報告影片 | 0% |
@@ -76,7 +76,7 @@
 | 測試規劃與設計 | EP、BVA、Decision Table、Pairwise、State Transition、MC/DC、Property-based、Integration、Regression、GUI testing | 已完成 |
 | JUnit 自動化測試 | 186 項全數通過，0 failures、0 errors | 已達標 |
 | Branch Coverage ≥ 90% | Java 25 本次實測 318/319（99.69%）；行涵蓋率 538/559（96.24%） | 已達標 |
-| WMC > 200 | JaCoCo complexity 加總 283，非 GUI 部分 251；並非 MetricsReloaded 正式 WMC | 待正式量測 |
+| WMC > 200 | 本機 IntelliJ MetricsReloaded 量測 `src/main/java`，方法層級 McCabe `v(G)` 加總為 240 | 已達標（[正式量測截圖](docs/screenshots/metricsreloaded-wmc.png)） |
 | Bug & Fix ≥ 10 | 已記錄 11 項缺陷及回歸測試，12 個回歸案例原版失敗、修正版通過 | 已完成 |
 | PMD Code Review Report | Java 25 本次實測 0 項違規 | 已完成 |
 | JaCoCo 報告 | CI 已成功產出 | 已完成 |
@@ -99,7 +99,7 @@
 ## 剩餘工作
 
 - [x] Java 25 雲端虛擬顯示實際開啟 GUI、操作並截圖。
-- [ ] 使用 IntelliJ MetricsReloaded 量測 production code 的 McCabe WMC，確認總和 > 200，匯出或擷取正式報告。
+- [x] 使用本機 IntelliJ MetricsReloaded 量測 `src/main/java`，McCabe `v(G)` 加總為 240，已達標。[正式量測截圖](docs/screenshots/metricsreloaded-wmc.png)
 - [ ] 重新執行 PIT 並更新新版 mutation score。
 - [x] 重跑並核對 JaCoCo、PMD、JUnit 報告，見 [測試報告](docs/test-report.md)。
 - [ ] 整合書面報告：專題描述、功能、測試規劃與設計、執行畫面、測試成果及程式碼度量。
@@ -115,7 +115,7 @@
 1. [x] 取得當時最新 `main`，記錄 SHA 並確認 JDK、Maven 及 IntelliJ 環境可用性。IntelliJ 已下載，不等於成功啟動，見第 4 項。
 2. [x] `mvn clean verify` 通過：186 項測試全過；分支 318/319（99.69%）、行 538/559（96.24%）。[JUnit](docs/screenshots/junit.png) · [JaCoCo](docs/screenshots/jacoco.png)
 3. [x] 啟動 Swing GUI，驗證核准、拒絕、人工審核、案件查詢與人工核准、兩種攤還、提前還款、逾期試算。[全部操作與截圖](docs/test-report.md#swing-視窗實測)
-4. [ ] IntelliJ 2025.3.1.1 啟動時建立 Unix domain socket 遭環境拒絕，未取得 MetricsReloaded 的正式 WMC。[錯誤畫面](docs/screenshots/metricsreloaded-blocked.png)
+4. [ ] IntelliJ 2025.3.1.1 啟動時建立 Unix domain socket 遭環境拒絕，該次雲端驗收未取得 WMC，後續已在本機完成。[雲端錯誤畫面](docs/screenshots/metricsreloaded-blocked.png) · [本機量測結果](docs/screenshots/metricsreloaded-wmc.png)
 5. [x] `mvn pmd:pmd pmd:check` 通過：PMD 7.17.0，0 項違規。[PMD 報告](docs/screenshots/pmd.png)
 6. [ ] `mvn pitest:mutationCoverage` 已嘗試；PIT 1.31.0 建立子程序通訊所需 Unix domain socket 時遭環境拒絕，無新版 mutation score。[錯誤畫面](docs/screenshots/pit-blocked.png)
 7. [x] 上傳本次實際取得的 GUI、測試、度量與失敗證據至 [截圖資料夾](docs/screenshots/)。未將失敗畫面當成正式結果。
@@ -127,7 +127,6 @@
 
 - 案件紀錄為記憶體儲存，關閉程式後清除。
 - 未實作永久儲存與退件補件流程；非作業明定必要項目。
-- 正式 MetricsReloaded WMC 尚未驗證，不可將 JaCoCo complexity 當作正式 WMC。
 - 本系統為教學模擬，非真實授信或金融服務。
 
 ## 相關資源
@@ -144,6 +143,7 @@
 - 2026-12-17：完成 GUI、功能擴充、186 項測試、缺陷修復及 CI 報告設定，推送至 cty。
 - 2026-12-18：確認 cty 已合併至 main，main CI 成功，建立本進度追蹤文件。
 
-- 2026-12-18：完成 Dot 的 Java 25 測試、PMD、Swing 操作與文件回填；PIT、正式 WMC 因環境受阻，仍待補驗。
+- 2026-12-18：完成 Dot 的 Java 25 測試、PMD、Swing 操作與文件回填；該次雲端驗收的 PIT 與 WMC 因環境受阻。
 
 - 2026-12-18：補入老師完整期末作業要求及硬性門檻，區分使用者安排與額外測試建議，供 ChatGPT、DOG 與組員共同驗收。
+- 2026-12-18：完成本機 IntelliJ MetricsReloaded 正式量測，`src/main/java` 的 McCabe `v(G)` 加總為 240，通過 WMC > 200 門檻。
