@@ -1,10 +1,30 @@
 # 擴充版測試成果
 
-基準版本：cty 原始匯入 commit 24dc13e；原始 GitHub Actions 103 tests pass。
-修正回歸：同一份 OriginalDefectsTest 在原版 12 失敗、修改版全數通過，見 bug-fix-report.md。
+## Java 25 驗收（2026-12-18，台灣時間）
 
-本地測試使用 JRE 21 / ECJ 21、JUnit Platform 1.13.4、jqwik 1.9.2、JaCoCo 0.8.13，因本地未安裝 JDK 25 與 Maven；Java 25 的 Maven verify 以 GitHub Actions 為準。
+- 受測版本：`main` [`280a718`](https://github.com/charlie16128/software_testing_final_project/commit/280a718494609bc034906b209a6f5af177d57220)。
+- 環境：Linux 雲端桌面、Azul Zulu OpenJDK 25.0.5.1、Apache Maven 3.9.11；Swing GUI 以 Xvfb 虛擬顯示實際啟動並操作。截圖僅使用模擬資料。
 
-本地完整測試：186/186 通過（0 失敗、0 跳過）；branch 318/319（99.69%）、line 541/568（95.25%）、complexity 283。包含 25 組全狀態轉換與 10 組 Pairwise 驗證；Java 25 最終結果見 CI。
-   
-PMD 與 PIT 舊報告數字不沿用；CI 產生 PMD 報告。MetricsReloaded 需要在 IntelliJ 實際執行，詳見 metrics-report.md。
+| 項目 | 實測結果 | 證據 |
+|---|---|---|
+| JUnit / jqwik | 186 項通過；0 失敗、0 錯誤、0 跳過，Maven BUILD SUCCESS | [Maven 測試摘要與建置結果](screenshots/junit.png) |
+| JaCoCo 0.8.13 | 分支 318/319（99.69%），通過 90% 門檻；行 538/559（96.24%） | [JaCoCo 總覽](screenshots/jacoco.png) |
+| PMD 7.17.0（Maven 外掛 3.28.0） | 專案設定的預設規則集回報 0 項違規；建置成功 | [PMD 報告](screenshots/pmd.png) |
+| PIT 1.31.0 | 未完成；子程序使用的 Unix domain socket 遭平台拒絕，未產生新版 mutation score | [執行錯誤截圖](screenshots/pit-blocked.png) |
+| IntelliJ MetricsReloaded | 未完成；IntelliJ 的目錄鎖定同樣需要 Unix domain socket，IDE 未能啟動 | [啟動錯誤截圖](screenshots/metricsreloaded-blocked.png) |
+
+JaCoCo 圖表以整數顯示分支覆蓋率；上述小數百分比依本次 `jacoco.xml` 的分子、分母換算。先前 Java 21／ECJ 的行涵蓋率（541/568）屬不同編譯環境，不與本次 Java 25／javac 混用。
+
+## Swing 視窗實測
+
+| 情境 | 實際結果 | 截圖 |
+|---|---|---|
+| 信貸核准 | 月收入 80,000、月負債 10,000、申請 500,000／36 期；`APPROVED`，信用分數 96，DTI 12.50%，年利率 3.5%，月付 14,651.04 | [核准](screenshots/gui-approval.png) |
+| 信貸拒絕 | 月收入 80,000、月負債 50,000；DTI 62.50% 高於此產品的 50% 上限，`REJECTED` | [拒絕](screenshots/gui-rejection.png) |
+| 人工審核與案件管理 | 案件 #3 為 `MANUAL_REVIEW`；操作人工核准後成為 `APPROVED`，按姓名與核准狀態篩選後只剩 #3 | [待人工審核](screenshots/gui-review.png)、[人工核准](screenshots/gui-case-management.png)、[案件篩選](screenshots/gui-case-filter.png) |
+| 本息平均攤還 | 本金 100,000、年利率 3.5%、6 期；總利息 1,023.32，最後一期餘額 0 | [本息平均](screenshots/gui-repayment.png) |
+| 本金平均攤還 | 相同本金、利率與期數；總利息 1,020.83，最後一期餘額 0 | [本金平均](screenshots/gui-repayment-equal-principal.png) |
+| 提前還款 | 剩餘本金 100,000，提前還 20,000；手續費 400.00，剩餘本金 80,000.00 | [提前還款](screenshots/gui-settlement.png) |
+| 逾期試算 | 本期應繳 10,000、逾期 10 天；逾期費 35.00，合計 10,035.00 | [逾期](screenshots/gui-overdue.png) |
+
+執行順序：`mvn clean verify` 執行測試並檢查覆蓋率；以 `com.charlie.loan.view.LoanDesktop` 啟動 Swing；`mvn pmd:pmd pmd:check` 產生並檢查靜態分析報告；`mvn pitest:mutationCoverage` 嘗試產生變異測試報告。先前缺陷回歸和原版比較見 [Bug & Fix 紀錄](bug-fix-report.md)；正式 WMC 的狀態見 [程式碼度量](metrics-report.md)。
