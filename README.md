@@ -1,125 +1,41 @@
 # 貸款評分與審核系統（Loan Scoring and Approval System）
 
-Java 軟體測試期末專案。目前為規劃階段，尚未實作。
+Java 軟體測試期末專題。所有貸款條件為教學模擬，不使用真實銀行資料。
 
-## 專案目標
-以自訂模擬貸款規則展示黑箱與白箱測試，不使用真實銀行資料或外部 API。
+## 執行
 
-## 開發工具
-**Java 25（LTS）**、Maven、JUnit 5、JaCoCo、PIT、jqwik、PMD、GitHub Actions。
+環境：**JDK 25、Maven**。GUI 使用 JDK 內建 Swing（不需下載 JavaFX），保留原 CLI。
 
-本專案以 **JDK 25** 為開發、編譯與測試基準。IntelliJ Project SDK、執行 Maven 的 JDK，以及後續的 GitHub Actions 都使用 JDK 25；新增測試外掛時，請選擇支援 Java 25 的版本。
-
-## 預計專案架構
-
-```text
-software_testing/
-├── pom.xml
-├── README.md
-├── .gitignore
-├── .github/workflows/tests.yml
-├── docs/
-│   ├── requirements.md
-│   ├── test-plan.md
-│   ├── test-cases.md
-│   ├── decision-tables.md
-│   ├── mcdc-analysis.md
-│   └── test-report.md
-├── src/
-│   ├── main/java/com/charlie/loan/
-│   │   ├── app/Main.java
-│   │   ├── model/
-│   │   │   ├── Applicant.java
-│   │   │   ├── LoanApplication.java
-│   │   │   ├── LoanDecision.java
-│   │   │   ├── RiskLevel.java
-│   │   │   └── ApplicationStatus.java
-│   │   ├── service/
-│   │   │   ├── ApplicationValidator.java
-│   │   │   ├── DebtRatioCalculator.java
-│   │   │   ├── CreditScoringService.java
-│   │   │   ├── LoanEligibilityService.java
-│   │   │   ├── LoanApprovalService.java
-│   │   │   ├── LoanLimitService.java
-│   │   │   ├── InterestRateService.java
-│   │   │   └── RepaymentService.java
-│   │   ├── rule/
-│   │   │   ├── ScoringPolicy.java
-│   │   │   └── LoanPolicy.java
-│   │   └── exception/InvalidApplicationException.java
-│   └── test/
-│       ├── java/com/charlie/loan/
-│       │   ├── unit/
-│       │   │   ├── ApplicationValidatorTest.java
-│       │   │   ├── DebtRatioCalculatorTest.java
-│       │   │   ├── CreditScoringServiceTest.java
-│       │   │   ├── LoanEligibilityServiceTest.java
-│       │   │   ├── LoanApprovalServiceTest.java
-│       │   │   ├── LoanLimitServiceTest.java
-│       │   │   ├── InterestRateServiceTest.java
-│       │   │   └── RepaymentServiceTest.java
-│       │   ├── integration/LoanProcessIntegrationTest.java
-│       │   ├── property/LoanPropertyTest.java
-│       │   └── whitebox/LoanDecisionMCDCTest.java
-│       └── resources/
-│           ├── boundary-cases.csv
-│           ├── pairwise-cases.csv
-│           └── decision-table.csv
-└── target/ (Maven 自動產生，不提交)
+```bash
+mvn clean verify
+java -cp target/classes com.charlie.loan.view.LoanDesktop
 ```
 
-## 模組職責
+第一行執行全部 JUnit/jqwik 測試、產生 JaCoCo 報告並要求整體 branch coverage ≥ 90%；第二行啟動桌面 GUI。
+IntelliJ 可直接執行 `LoanDesktop.main`。原示範程式：`java -cp target/classes com.charlie.loan.app.Main`。
 
-| 模組 | 職責 |
-|---|---|
-| Applicant / LoanApplication | 保存模擬申請資料 |
-| ApplicationValidator | 驗證輸入合法性 |
-| DebtRatioCalculator | 計算負債收入比 DTI |
-| CreditScoringService | 計算 0–100 分信用評分 |
-| LoanEligibilityService | 檢查必要資格 |
-| LoanLimitService | 計算最大貸款額度 |
-| InterestRateService | 根據風險等級決定利率 |
-| RepaymentService | 計算每月本息及總利息 |
-| LoanApprovalService | 整合審核流程 |
-| ApplicationStatus | 管理申請、核准、拒絕、人工審核及取消狀態 |
-| ScoringPolicy / LoanPolicy | 集中管理評分及貸款規則 |
+## 功能
+- 申請資料驗證、負債收入比、信用評分、貸款資格、貸款額度、風險與利率、自動審核、狀態管理。
+- 信貸／車貸／房貸產品規則、兩種還款方式、還款明細、提前還款、逾期試算。
+- 人工複核、案件清單（本次執行中）、搜尋／篩選／排序、案件統計。
+- Swing GUI 四個分頁，統一顯示操作結果及統計，無需資料庫。
 
-## 測試規劃
+## 測試
+```bash
+mvn test
+mvn clean verify
+mvn pmd:pmd pmd:check
+mvn pitest:mutationCoverage
+mvn -Dtest=OriginalDefectsTest test
+```
+依序：執行自動化測試、覆蓋率與門檻、靜態分析、變異測試、缺陷回歸。
+JaCoCo: `target/site/jacoco/index.html`；PMD: `target/site/pmd.html`；JUnit: `target/surefire-reports/`。
+GitHub Actions 自動執行前述 verify 與 PMD 並上傳 quality-reports artifact。
 
-| 技術 | 測試內容 |
-|---|---|
-| EP | 合法與非法輸入 |
-| BVA | 收入、信用分數、額度門檻 |
-| Pairwise | 多項申請條件組合 |
-| Decision Table | 貸款審核規則 |
-| State Transition | 申請與審核狀態 |
-| Statement / Branch / Condition Coverage | 計算及判斷邏輯 |
-| MC/DC | 複合資格條件的獨立影響 |
-| McCabe | 圈複雜度分析 |
-| jqwik | 評分範圍、還款公式及不變條件 |
-| JaCoCo | 行與分支覆蓋率報告 |
-| PIT | 變異測試 |
-| PMD | 靜態分析 |
+- [擴充版需求與測試設計](docs/expanded-requirements.md)
+- [測試成果](docs/test-report.md)
+- [Bug & Fix 紀錄](docs/bug-fix-report.md)
+- [程式碼度量與 MetricsReloaded 驗收](docs/metrics-report.md)
+- [原版規則](IMPLEMENTATION_PLAN.md)
 
-單元測試、整合測試、屬性測試及白箱測試分開管理；CSV 測試資料放在 test/resources。JaCoCo、PIT、PMD 由 Maven 管理。
-
-## 開發順序
-
-- [ ] 建立 Maven 專案與測試環境
-- [ ] 完成資料驗證、負債比與信用評分
-- [ ] 完成額度、利率及還款計算
-- [ ] 完成貸款審核及狀態管理
-- [ ] 完成整合測試與品質分析
-- [ ] 整理期末報告與測試成果
-
-## 開發原則
-
-- 計算、判斷與流程控制分離。
-- 每個主要功能均須有對應測試及明確預期結果。
-- 金額使用 BigDecimal，明確定義捨入規則。
-- 測試必須可重現，不依賴外部服務。
-- 核心版本先採命令列介面，不使用資料庫；JavaFX 為選用擴充。
-- 所有貸款規則均為教學模擬，非真實銀行授信標準。
-- 不為追求覆蓋率而新增無意義的程式碼。
-
-目前僅建立本 README 規劃文件，以上目錄與程式均尚未實作。
+GUI 只是介面，業務邏輯集中於 service/model/rule；測試包含 EP、BVA、Pairwise、決策表、狀態轉換、MC/DC、jqwik、整合與回歸、Swing EDT 互動。
